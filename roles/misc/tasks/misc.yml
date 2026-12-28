@@ -15,6 +15,13 @@
     - pipo/
   become: false
 
+- name: Copy pipo files to Pi
+  ansible.builtin.copy:
+    src: files/otel-collector-config.yaml
+    dest: "{{ config_dir }}/misc/pipo/otel-collector-config.yaml"
+  become: false
+  notify: Restart pipo
+
 - name: Copy pipo docker-compose template to Pi
   ansible.builtin.template:
     src: templates/pipo-docker-compose.yml.j2
@@ -26,4 +33,5 @@
 - name: Ensure pipo is running
   community.docker.docker_compose_v2:
     project_src: "{{ config_dir }}/misc/pipo"
+    remove_orphans: true
   become: false

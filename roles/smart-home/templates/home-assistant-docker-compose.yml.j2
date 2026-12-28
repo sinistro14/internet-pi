@@ -31,7 +31,7 @@ services:
       - "traefik.http.services.ha.loadbalancer.server.port=8123"
 
   zigbee2mqtt:
-    image: koenkk/zigbee2mqtt
+    image: koenkk/zigbee2mqtt:{{ zigbee2mqtt_version }}
     container_name: zigbee2mqtt
     restart: unless-stopped
     privileged: true
@@ -55,7 +55,7 @@ services:
       - "traefik.http.services.mqtt.loadbalancer.server.port=8080"
     
   mosquitto:
-    image: eclipse-mosquitto:2.0
+    image: eclipse-mosquitto:{{ mosquitto_version }}
     container_name: mosquitto
     restart: unless-stopped
     volumes:

@@ -60,7 +60,7 @@ services:
       - ping
 
   node-exporter:
-    image: prom/node-exporter
+    image: dhi.io/node-exporter:1-debian13
     container_name: monitoring_node_exporter
     restart: unless-stopped
     volumes:

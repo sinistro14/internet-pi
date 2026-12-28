@@ -3,6 +3,12 @@ ha_enable: false
 ha_version: stable
 conbee_path: /dev/ttyACM0
 
+### Zigbee2MQTT ###
+zigbee2mqtt_version: latest
+
+### Mosquitto ###
+mosquitto_version: 2
+
 ### Pantry ###
 pantry_manager_enable: true
 pantry_manager_version: latest

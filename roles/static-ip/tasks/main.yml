@@ -14,7 +14,7 @@
     - { regexp: "^static domain_name_servers", line: "static domain_name_servers={{ dns_servers }}" }
   notify: reboot
   when:
-    - ansible_distribution_major_version is version('12', '<')
+    - ansible_facts["distribution_major_version"] is version('12', '<')
 
 - name: Configure static IP for {{ interface }} as {{ static_ip_address }} with nmcli
   community.general.nmcli:
@@ -27,4 +27,4 @@
     dns4: "{{ dns_servers }}"
   notify: reboot
   when:
-    - ansible_distribution_major_version is version('12', '>=')
+    - ansible_facts["distribution_major_version"] is version('12', '>=')

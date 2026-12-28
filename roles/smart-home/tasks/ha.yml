@@ -14,7 +14,7 @@
     name: libseccomp2
     state: latest
     default_release: buster-backports
-  when: ansible_distribution == 'Ubuntu' and ansible_distribution_release == 'buster'
+  when: ansible_facts["distribution"] == 'Ubuntu' and ansible_facts["distribution_release"] == 'buster'
 
 - name: Copy home assistant docker-compose template to Pi
   ansible.builtin.template:
