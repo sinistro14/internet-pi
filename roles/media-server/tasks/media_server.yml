@@ -40,20 +40,28 @@
   notify: Restart media-server
   become: false
 
-- name: Ensure media server is running
-  community.docker.docker_compose_v2:
-    project_src: "{{ config_dir }}/media-server/"
+- name: Check if Deluge core.conf exists
+  ansible.builtin.stat:
+    path: "{{ config_dir }}/media-server/deluge/config/core.conf"
+  register: deluge_core_conf
   become: false
 
 - name: Configure Deluge
-  replace:
+  ansible.builtin.replace:
     path: "{{ config_dir }}/media-server/deluge/config/core.conf"
-    regexp: '([[:blank:]]*)"{{ item.config }}": [\/[:alnum:]"]*,$'
-    replace: '\1"{{ item.config }}": {{ item.value }},'
+    regexp: '^(\s*)"{{ item.config }}":\s*(?:"[^"]*"|[0-9.\-]+|true|false)(,?)$'
+    replace: '\1"{{ item.config }}": {{ item.value }}\2'
   with_items:
     - {config: 'queue_new_to_top', value: 'true'}
     - {config: 'download_location', value: '"/data/torrents/incomplete"'}
     - {config: 'move_completed', value: 'true'}
     - {config: 'move_completed_path', value: '"/data/torrents/complete"'}
     - "{{ deluge_custom_config }}"
+  when: deluge_core_conf.stat.exists
+  become: false
+
+- name: Ensure media server is running
+  community.docker.docker_compose_v2:
+    pull: always
+    project_src: "{{ config_dir }}/media-server/"
   become: false
